@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="/frontend/mobile.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Tab 1: WiFi Settings -->
+    <div id="tab1" class="tab-content active">
+      <h2>⚙️ WiFi Settings</h2>
+      <div class="info-box">
+        <p><strong>Current IP:</strong> {{IP_ADDRESS}}</p>
+        {{EXTRA_INFO}}
+        <p><strong>Note:</strong> Device will restart after saving settings.</p>
+      </div>
+      <form id="settingsForm" method="POST" action="/settings">
+        <label for="ssid">WiFi SSID:</label>
+        <input type="text" id="ssid" name="ssid" placeholder="Enter WiFi network name" value="{{SSID}}" required>
+        <label for="password">WiFi Password:</label>
+        <input type="password" id="password" name="password" placeholder="Enter WiFi password" value="{{PASSWORD}}">
+        {{SERVER_HOST_FIELD}}
+        <button type="submit">Save Settings</button>
+      </form>
+    </div>
+    
+    <!-- Tab 2: BMS Data -->
+    <div id="tab2" class="tab-content">
+      <h2>📊 BMS Data</h2>
+      <div id="bmsDataContent">
+        <div class="data-row"><span class="data-label">Voltage:</span><span class="data-value" id="voltage">--</span></div>
+        <div class="data-row"><span class="data-label">Current:</span><span class="data-value" id="current">--</span></div>
+        <div class="data-row"><span class="data-label">Power:</span><span class="data-value" id="power">--</span></div>
+        <div class="data-row"><span class="data-label">SOC:</span><span class="data-value" id="soc">--</span></div>
+        <div class="data-row"><span class="data-label">Cycles:</span><span class="data-value" id="cycles">--</span></div>
+        <div class="data-row"><span class="data-label">Power Temp:</span><span class="data-value" id="powerTemp">--</span></div>
+        <div class="data-row"><span class="data-label">Box Temp:</span><span class="data-value" id="boxTemp">--</span></div>
+        <div class="data-row"><span class="data-label">Battery Temp:</span><span class="data-value" id="batteryTemp">--</span></div>
+        <div class="data-row"><span class="data-label">Number of Cells:</span><span class="data-value" id="numCells">--</span></div>
+        <div class="data-row"><span class="data-label">Min Cell:</span><span class="data-value" id="minCell">--</span></div>
+        <div class="data-row"><span class="data-label">Max Cell:</span><span class="data-value" id="maxCell">--</span></div>
+        <div class="data-row"><span class="data-label">Delta:</span><span class="data-value" id="delta">--</span></div>
+        <div class="data-row"><span class="data-label">Charging:</span><span class="data-value" id="charging">--</span></div>
+        <div class="data-row"><span class="data-label">Discharging:</span><span class="data-value" id="discharging">--</span></div>
+        <div class="data-row"><span class="data-label">Charge Enabled:</span><span class="data-value" id="chargeEnabled">--</span></div>
+        <div class="data-row"><span class="data-label">Discharge Enabled:</span><span class="data-value" id="dischargeEnabled">--</span></div>
+      </div>
+    </div>
+    
+    <!-- Tab 3: Clients -->
+    <div id="tab3" class="tab-content">
+      <h2>👥 Clients</h2>
+      <div id="clientsContent">
+        <p>{{CLIENTS_PLACEHOLDER}}</p>
+      </div>
+    </div>
+    
+    <!-- Tab 4: Info/Status -->
+    <div id="tab4" class="tab-content">
+      <h2>ℹ️ Info</h2>
+      <div id="statusContent">
+        {{STATUS_INFO}}
+      </div>
+    </div>
+  </div>
+  
+  <!-- Tabs at bottom -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab(1)">WiFi Settings</div>
+    <div class="tab" onclick="showTab(2)">BMS Data</div>
+    <div class="tab" onclick="showTab(3)">Clients</div>
+    <div class="tab" onclick="showTab(4)">Info</div>
+  </div>
+  
+  <script src="/frontend/mobile.js"></script>
+</body>
+</html>
+
